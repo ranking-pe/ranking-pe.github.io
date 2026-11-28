@@ -1,6 +1,6 @@
 # Ranking-PE project page
 
-Project website for **Ranking-Aware Prompt Optimization for Multimodal Clinical Diagnosis**.
+Project website for **Ranking-PE: Ranking-Aware Prompt Evolution for Clinical Vision–Language Models**.
 
 Intended URL: https://ranking-pe.github.io/
 
@@ -18,7 +18,7 @@ analytics, external font requests, or third-party JavaScript.
 - `index.html`: authors, affiliations, summary, figures, results, ablation and citation.
 - `style.css`: desktop and mobile layouts.
 - `script.js`: model/metric switching and BibTeX copy.
-- `assets/paper.pdf`: a local copy of the public arXiv PDF (2609.40361v1).
+- `assets/paper.pdf`: the updated, author-identified public manuscript with the project link (2026-11-28). The arXiv record remains v1 until the author uploads the replacement.
 - `assets/overview.png` and `assets/method.png`: figures rendered from the paper.
 - `assets/results.json`: reported Table 1 means for the two PE backbones.
 
@@ -52,3 +52,7 @@ GitHub Pages should deploy the `main` branch from `/ (root)`. `.nojekyll` keeps
 this a plain static site. The layout takes inspiration from the MoDoMoDo project
 page; this implementation is original HTML/CSS/JavaScript, without copied
 third-party template code or assets.
+
+## Public manuscript refresh — 2026-11-28
+
+Title, summary, figures, PDF, and citation metadata match the approved updated manuscript. Table 1 data were re-imported and checked against the current source. The primary paper action points to the locally hosted updated PDF; the separate arXiv action retains the existing identifier. No conference acceptance or code release is claimed.
