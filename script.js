@@ -68,12 +68,26 @@ function renderAverageChart() {
     });
   }
   const baseline = results[selection.model].find(row => row.method === 'Accuracy-PE')[selection.metric][3];
+  const deltas = results[selection.model].map(row => Math.round((row[selection.metric][3] - baseline) * 10) / 10);
+  // Use the tightest 5-pp bounds that include zero and every reported change.
+  const axisMin = Math.floor(Math.min(0, ...deltas) / 5) * 5;
+  const axisMax = Math.max(axisMin + 5, Math.ceil(Math.max(0, ...deltas) / 5) * 5);
+  const axisSpan = axisMax - axisMin;
+  chart.style.setProperty('--zero-position', `${-axisMin / axisSpan * 100}%`);
+  chart.style.setProperty('--tick-step', `${5 / axisSpan * 100}%`);
+  const ticks = [];
+  for (let tick = axisMin; tick <= axisMax; tick += 5) {
+    const label = document.createElement('span');
+    label.textContent = tick > 0 ? `+${tick}` : String(tick);
+    label.style.left = `${(tick - axisMin) / axisSpan * 100}%`;
+    ticks.push(label);
+  }
+  chart.querySelector('.chart-axis').replaceChildren(...ticks);
   results[selection.model].forEach((row, index) => {
     const value = row[selection.metric][3];
     const delta = Math.round((value - baseline) * 10) / 10;
     const item = bars.children[index];
-    // Fixed −5 to +20 pp axis: zero sits 20% from the left.
-    item.querySelector('.chart-track span').style.setProperty('--bar-scale', delta / 25);
+    item.querySelector('.chart-track span').style.setProperty('--bar-scale', delta / axisSpan);
     item.classList.toggle('chart-negative', delta < 0);
     const change = row.method === 'Accuracy-PE' ? 'reference' : `${delta > 0 ? '+' : ''}${delta.toFixed(1)} pp`;
     item.querySelector('.chart-value').textContent = `${value.toFixed(1)} (${change})`;
