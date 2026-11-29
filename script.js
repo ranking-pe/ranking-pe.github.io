@@ -67,11 +67,16 @@ function renderAverageChart() {
       item.append(name, track, value); bars.append(item);
     });
   }
+  const baseline = results[selection.model].find(row => row.method === 'Accuracy-PE')[selection.metric][3];
   results[selection.model].forEach((row, index) => {
     const value = row[selection.metric][3];
+    const delta = Math.round((value - baseline) * 10) / 10;
     const item = bars.children[index];
-    item.querySelector('.chart-track span').style.setProperty('--bar-scale', value / 100);
-    item.querySelector('.chart-value').textContent = value.toFixed(1);
+    // Fixed −5 to +20 pp axis: zero sits 20% from the left.
+    item.querySelector('.chart-track span').style.setProperty('--bar-scale', delta / 25);
+    item.classList.toggle('chart-negative', delta < 0);
+    const change = row.method === 'Accuracy-PE' ? 'reference' : `${delta > 0 ? '+' : ''}${delta.toFixed(1)} pp`;
+    item.querySelector('.chart-value').textContent = `${value.toFixed(1)} (${change})`;
   });
   chart.hidden = false;
 }
