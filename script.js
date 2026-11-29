@@ -23,6 +23,7 @@ function renderResults() {
   const label = `${modelNames[selection.model]} · Test ${metricNames[selection.metric]} (%)`;
   document.getElementById('results-caption').textContent = label;
   document.getElementById('result-status').textContent = `Showing ${label}.`;
+  renderAverageChart();
 }
 document.querySelectorAll('[data-model], [data-metric]').forEach(button => {
   button.addEventListener('click', () => {
@@ -44,3 +45,61 @@ document.getElementById('copy-citation').addEventListener('click', async () => {
     status.textContent = 'Citation selected. Press Ctrl+C or Command+C to copy.';
   }
 });
+
+// Keep the animated view tied to the same published values as the table.
+function renderAverageChart() {
+  const chart = document.getElementById('average-chart');
+  const bars = document.getElementById('average-chart-bars');
+  document.getElementById('average-chart-title').textContent =
+    `${modelNames[selection.model]} · Average test ${metricNames[selection.metric]} (%)`;
+  if (!bars.children.length) {
+    results[selection.model].forEach((row, index) => {
+      const item = document.createElement('div');
+      item.className = 'average-chart-row' + (row.method === 'Ranking-PE' ? ' chart-ours' : '');
+      const name = document.createElement('span');
+      name.className = 'chart-method'; name.textContent = row.method;
+      const track = document.createElement('div'); track.className = 'chart-track';
+      track.setAttribute('aria-hidden', 'true');
+      const fill = document.createElement('span');
+      fill.style.setProperty('--enter-delay', `${index * 65}ms`);
+      track.append(fill);
+      const value = document.createElement('span'); value.className = 'chart-value';
+      item.append(name, track, value); bars.append(item);
+    });
+  }
+  results[selection.model].forEach((row, index) => {
+    const value = row[selection.metric][3];
+    const item = bars.children[index];
+    item.querySelector('.chart-track span').style.setProperty('--bar-scale', value / 100);
+    item.querySelector('.chart-value').textContent = value.toFixed(1);
+  });
+  chart.hidden = false;
+}
+renderResults();
+
+// Match the gentle chart entrances on MoSE3, without hiding content if motion
+// is disabled or the observer API is unavailable.
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (!motionPreference.matches && 'IntersectionObserver' in window) {
+  const entrances = document.querySelectorAll(
+    '.section-heading, .paper-figure, .method-steps article, .result-highlights, .scope'
+  );
+  entrances.forEach((element, index) => {
+    element.classList.add('motion-entrance');
+    element.style.setProperty('--enter-delay', `${(index % 3) * 60}ms`);
+  });
+  document.querySelectorAll('.ablation-bars .bar-track span').forEach((bar, index) => {
+    bar.style.setProperty('--enter-delay', `${index * 80}ms`);
+  });
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        currentObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  [...entrances, document.getElementById('average-chart'),
+    document.querySelector('.ablation-bars')].forEach(element => observer.observe(element));
+  document.documentElement.classList.add('motion-ready');
+}
