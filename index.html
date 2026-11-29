@@ -20,8 +20,8 @@
   <meta name="citation_arxiv_id" content="2609.40361">
   <meta name="citation_pdf_url" content="https://ranking-pe.github.io/assets/paper.pdf">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261128-tight-axes">
-  <script src="script.js?v=20261128-tight-axes" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261128-table-only">
+  <script src="script.js?v=20261128-table-only" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#abstract">Skip to content</a>
@@ -76,12 +76,6 @@
         <div class="segmented" role="group" aria-label="Model backbone"><button type="button" data-model="qwen" aria-pressed="true">Qwen3-VL-8B + SFT</button><button type="button" data-model="medgemma" aria-pressed="false">MedGemma-4B</button></div>
         <div class="segmented metric-switch" role="group" aria-label="Evaluation metric"><button type="button" data-metric="auroc" aria-pressed="true">AUROC</button><button type="button" data-metric="balacc" aria-pressed="false">Balanced accuracy</button></div>
       </div>
-      <figure class="average-chart" id="average-chart" hidden aria-labelledby="average-chart-title">
-        <figcaption id="average-chart-title">Average test AUROC (%)</figcaption>
-        <p class="chart-note">Change from Accuracy-PE (percentage points). Absolute scores appear at right.</p>
-        <div id="average-chart-bars"></div>
-        <div class="chart-axis" aria-hidden="true"><span>−5</span><span>0</span><span>+5</span><span>+10</span><span>+15</span><span>+20</span></div>
-      </figure>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable test results table"><table id="results-table"><caption id="results-caption">Qwen3-VL-8B + SFT (VE-tuned) · Test AUROC (%)</caption><thead><tr><th scope="col">Method</th><th scope="col">Atelectasis</th><th scope="col">Cardiomegaly</th><th scope="col">Consolidation</th><th scope="col" class="avg">Avg</th></tr></thead><tbody><tr><th scope="row">No PE</th><td>63.3</td><td>68.0</td><td>72.6</td><td class="avg">68.0</td></tr>
 <tr><th scope="row">Accuracy-PE</th><td>63.6</td><td>68.1</td><td>72.4</td><td class="avg">68.0</td></tr>
 <tr><th scope="row">BAcc-Select</th><td>63.9</td><td>67.6</td><td>71.4</td><td class="avg">67.6</td></tr>
